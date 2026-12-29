@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>IMTUF 100 · Interactive 3D course</title>
+    <meta name="description" content="Fly the IMTUF 100 Supercourse in 3D: a 100 mile loop over Jughandle Mountain, the Crestline, Snowslide Summit and Boulder Mountain near McCall, Idaho, on real USGS terrain and aerial imagery." />
+    <meta property="og:title" content="IMTUF 100 · Interactive 3D course" />
+    <meta property="og:description" content="99.8 miles and 22,000 ft of climbing in the Salmon River Mountains near McCall, Idaho. Fly the whole course on real terrain." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hualde.github.io/imtuf-100-3d/" />
+    <meta property="og:image" content="https://hualde.github.io/imtuf-100-3d/preview.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#14181c" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314181c'/%3E%3Cpath d='M6 42 22 18l10 13 8-9 18 20z' fill='%23e9d9c0'/%3E%3Cpath d='M6 42h52v8H6z' fill='%232b7fb0'/%3E%3Cpath d='M10 40c10-2 12-10 20-9s10 6 22 6' fill='none' stroke='%23f08a24' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script data-goatcounter="https://3dmapshualde.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <script type="module" crossorigin src="./assets/index-sHgbKRMN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DD4FtLvK.css">
+  </head>
+  <body>
+    <div id="viewport" role="img" aria-label="3D map of the IMTUF 100 course near McCall, Idaho"></div>
+    <div id="labels" aria-hidden="true"></div>
+
+    <header class="hud title">
+      <h1>IMTUF 100</h1>
+      <p>Idaho Mountain Trail Ultra Festival<br />McCall, Idaho · September 18 and 19, 2027</p>
+      <dl>
+        <div><dt>Distance</dt><dd data-mi="99.8 mi" data-km="160.6 km">99.8 mi</dd></div>
+        <div><dt>Climb</dt><dd data-mi="22,000 ft" data-km="6,706 m">22,000 ft</dd></div>
+        <div><dt>Low point</dt><dd data-mi="4,957 ft" data-km="1,511 m">4,957 ft</dd></div>
+        <div><dt>High point</dt><dd data-mi="8,381 ft" data-km="2,555 m">8,381 ft</dd></div>
+      </dl>
+      <a href="https://www.imtuf.com/IMTUF100" target="_blank" rel="noopener">Race details<i> and registration</i></a>
+    </header>
+
+    <aside class="hud panel" id="panel">
+      <button id="panel-toggle" aria-expanded="true" aria-controls="panel-body">Map layers</button>
+      <div id="panel-body">
+        <h2>Course grade</h2>
+        <ul class="key">
+          <li><i style="background: #2fae72"></i>Under 5%</li>
+          <li><i style="background: #f5cf45"></i>5 to 12%</li>
+          <li><i style="background: #f08a24"></i>12 to 20%</li>
+          <li><i style="background: #d8304a"></i>Over 20%</li>
+        </ul>
+        <h2>Show</h2>
+        <label><input type="checkbox" data-layer="course" checked />Course</label>
+        <label><input type="checkbox" data-layer="miles" checked /><span id="chk-miles-text">Mile markers</span></label>
+        <label><input type="checkbox" data-layer="labels" checked />Place names</label>
+        <label><input type="checkbox" data-layer="trees" checked />Trees</label>
+        <h2>Light</h2>
+        <div class="seg">
+          <button data-sun="7.4,78" aria-pressed="false">Early morning</button>
+          <button data-sun="15.6,238" aria-pressed="true">Afternoon</button>
+          <button data-sun="19,282" aria-pressed="false">Evening</button>
+        </div>
+        <h2>Units</h2>
+        <div class="seg">
+          <button data-unit="mi" aria-pressed="true">Miles, feet</button>
+          <button data-unit="km" aria-pressed="false">Kilometers, meters</button>
+        </div>
+        <p id="backend"></p>
+      </div>
+    </aside>
+
+    <div class="bottom">
+      <nav class="hud views" aria-label="Camera views">
+        <button data-view="overview" aria-pressed="true">Full course</button>
+        <button data-view="start" aria-pressed="false">Jug Mountain Ranch</button>
+        <button data-view="jughandle" aria-pressed="false">Jughandle Mountain</button>
+        <button data-view="crestline" aria-pressed="false">Crestline</button>
+        <button data-view="payette" aria-pressed="false">Upper Payette Lake</button>
+        <button data-view="snowslide" aria-pressed="false">Snowslide</button>
+      </nav>
+      <section class="hud dock" aria-label="Elevation profile and course controls">
+        <div class="controls">
+          <button id="play" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="p1" d="M4 2.5v11l9-5.5z" /><path class="p2" d="M4 2.5h3v11H4zM9.5 2.5h3v11h-3z" /></svg><span id="play-text">Fly the course</span></button>
+          <div class="seg speed" role="group" aria-label="Flight speed">
+            <button data-speed="1" aria-pressed="true">1×</button><button data-speed="2" aria-pressed="false">2×</button><button data-speed="4" aria-pressed="false">4×</button>
+          </div>
+          <div class="seg sections" role="group" aria-label="Course section">
+            <button data-section="-1" aria-pressed="true">All</button><button data-section="0" aria-pressed="false" aria-label="Section 1, Jughandle, miles 0 to 19.7">1<i> Jughandle</i></button><button data-section="1" aria-pressed="false" aria-label="Section 2, Fall Creek, miles 19.7 to 29.5">2<i> Fall Creek</i></button><button data-section="2" aria-pressed="false" aria-label="Section 3, Crestline, miles 29.5 to 47">3<i> Crestline</i></button><button data-section="3" aria-pressed="false" aria-label="Section 4, Upper Payette, miles 47 to 70.75">4<i> Upper Payette</i></button><button data-section="4" aria-pressed="false" aria-label="Section 5, Snowslide, miles 70.75 to 82.4">5<i> Snowslide</i></button><button data-section="5" aria-pressed="false" aria-label="Section 6, Boulder Mountain, miles 82.4 to 99.8">6<i> Boulder Mountain</i></button>
+          </div>
+          <dl class="readout">
+            <div><dt>Distance</dt><dd id="r-dist">0.0 mi</dd></div>
+            <div><dt>Elevation</dt><dd id="r-elev"></dd></div>
+            <div><dt>Grade</dt><dd id="r-grade"></dd></div>
+            <div class="wide"><dt>Next stop</dt><dd id="r-next"></dd></div>
+          </dl>
+        </div>
+        <div id="profile" role="slider" tabindex="0" aria-label="Position on the course" aria-valuemin="0" aria-valuemax="99.8">
+          <canvas id="chart"></canvas>
+          <div id="cursor"></div>
+        </div>
+      </section>
+      <footer class="hud credit">Independent demo<i> built from the organizer's published GPX</i>. Not an official race map. <i>Terrain and tree heights </i>USGS 3DEP<i> lidar, imagery</i><b>,</b> USDA NAIP<i> 2021</i>, © OpenStreetMap<i> contributors</i></footer>
+    </div>
+
+    <div id="loading">
+      <h1>IMTUF 100</h1>
+      <div class="track"><div id="bar"></div></div>
+      <p id="status" role="status">Starting…</p>
+    </div>
+  </body>
+</html>
